@@ -23,8 +23,8 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     <ReactLenis
       root
       options={{
-        lerp: 0.055,
-        wheelMultiplier: 0.85,
+        lerp: 0.14,
+        wheelMultiplier: 1.0,
         smoothWheel: true,
       }}
     >

@@ -33,7 +33,9 @@ export function HeroGrainBackdrop() {
         intensity={0.18}
         noise={0.22}
         shape="blob"
-        speed={reduced ? 0 : 0.35}
+        speed={reduced ? 0 : 0.25}
+        minPixelRatio={1}
+        maxPixelCount={450000}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/45 to-background" />
     </div>
@@ -82,6 +84,8 @@ export function CoastalWaterFrame({
             layering={0.3}
             size={1.9}
             speed={reduced ? 0 : 0.35}
+            minPixelRatio={1}
+            maxPixelCount={450000}
           />
         </div>
       )}

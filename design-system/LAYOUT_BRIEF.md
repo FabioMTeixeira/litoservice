@@ -29,8 +29,8 @@
 
 - **Formato do Hero:** `hero-bento`
 - **Header:** `header-minimal` (logotipo editorial `Litoservice` à esquerda, 3 links âncora suaves e 1 botão de CTA direto `Agendar visita`)
-- **Cadência de Scroll (`darkroomengineering/lenis`):** `lenis-cinematic-heavy`
-  - **Parâmetros `ReactLenis`:** `lerp: 0.055, wheelMultiplier: 0.85, smoothWheel: true` (desativado automaticamente quando `prefers-reduced-motion: reduce`)
+- **Cadência de Scroll (`darkroomengineering/lenis`):** `lenis-snappy-precision`
+  - **Parâmetros `ReactLenis`:** `lerp: 0.14, wheelMultiplier: 1.0, smoothWheel: true` (desativado automaticamente quando `prefers-reduced-motion: reduce`)
 - **Composição acima da dobra:**
   - Fundo com shader `GrainGradient` em tons de linho/areia/terracota suave (`speed` moderado e scrim leve garantindo contraste ≥ 7:1).
   - **Coluna esquerda (5–6 cols):** Eyebrow em `Petricor` (`São Sebastião · Litoral Norte SP · 24h`), título editorial em `Instrument Serif` com destaque em itálico marcado pelo `text-highlighter`, subtítulo conciso sobre climatização multimarcas e elétrica com mais de 10 anos de experiência, dois CTAs (`Agendar pelo SimplesAgenda` em destaque Terracota `#B4532A` e `Ligar (12) 98810-1488`).

@@ -83,7 +83,11 @@ const ElasticLine: React.FC<ElasticLineProps> = ({
     }
   }, [isGrabbed])
 
+  const lastPathRef = useRef<string>("")
+
   useAnimationFrame(() => {
+    if (dimensions.width === 0 || dimensions.height === 0) return
+
     if (isGrabbed) {
       x.jump(controlPoint.x)
       y.jump(controlPoint.y)
@@ -92,16 +96,18 @@ const ElasticLine: React.FC<ElasticLineProps> = ({
     const controlX = hasAnimatedIn ? x.get() : dimensions.width / 2
     const controlY = hasAnimatedIn ? y.get() : dimensions.height / 2
 
-    pathRef.current?.setAttribute(
-      "d",
-      isVertical
-        ? `M${dimensions.width / 2} 0Q${controlX} ${controlY} ${
-            dimensions.width / 2
-          } ${dimensions.height}`
-        : `M0 ${dimensions.height / 2}Q${controlX} ${controlY} ${
-            dimensions.width
-          } ${dimensions.height / 2}`
-    )
+    const nextD = isVertical
+      ? `M${dimensions.width / 2} 0Q${controlX.toFixed(1)} ${controlY.toFixed(1)} ${
+          dimensions.width / 2
+        } ${dimensions.height}`
+      : `M0 ${dimensions.height / 2}Q${controlX.toFixed(1)} ${controlY.toFixed(1)} ${
+          dimensions.width
+        } ${dimensions.height / 2}`
+
+    if (nextD === lastPathRef.current) return
+    lastPathRef.current = nextD
+
+    pathRef.current?.setAttribute("d", nextD)
   })
 
   return (

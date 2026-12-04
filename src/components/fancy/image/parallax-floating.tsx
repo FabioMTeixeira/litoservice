@@ -77,6 +77,8 @@ const Floating = ({
       const dx = newTargetX - data.currentPosition.x
       const dy = newTargetY - data.currentPosition.y
 
+      if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) return
+
       // Update position only if we're still moving
       data.currentPosition.x += dx * easingFactor
       data.currentPosition.y += dy * easingFactor
